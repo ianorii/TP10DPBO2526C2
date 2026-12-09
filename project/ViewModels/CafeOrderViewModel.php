@@ -46,15 +46,15 @@ class CafeOrderViewModel
     }
 
     /**
-     * Mengembalikan class CSS badge sesuai status pesanan kafe.
+     * Mengembalikan class CSS teks status pesanan kafe.
      */
-    private function getStatusBadgeClass(string $status): string
+    private function getStatusClass(string $status): string
     {
         return match ($status) {
-            'Pending' => 'badge-status-pending',
-            'Shipped' => 'badge-status-shipped',
-            'Delivered' => 'badge-status-delivered',
-            default => 'badge-process',
+            'Pending' => 'status-pending',
+            'Shipped' => 'status-shipped',
+            'Delivered' => 'status-delivered',
+            default => '',
         };
     }
 
@@ -84,7 +84,7 @@ class CafeOrderViewModel
                 $roastLevel = $this->e($order['roast_level']);
                 $quantityFormatted = $this->e(number_format((float)$order['quantity_kg'], 2, ',', '.'));
                 $status = (string)$order['order_status'];
-                $badgeClass = $this->getStatusBadgeClass($status);
+                $statusClass = $this->getStatusClass($status);
                 $orderDate = $this->e($order['order_date']);
 
                 $rowsHtml .= '<tr>
@@ -96,7 +96,7 @@ class CafeOrderViewModel
                         </div>
                     </td>
                     <td data-label="Jumlah" class="cell-num">' . $quantityFormatted . ' kg</td>
-                    <td data-label="Status"><span class="badge ' . $badgeClass . '">' . $this->e($status) . '</span></td>
+                    <td data-label="Status"><span class="status-text ' . $statusClass . '">' . $this->e($status) . '</span></td>
                     <td data-label="Tanggal" class="cell-num">' . $orderDate . '</td>
                     <td data-label="Aksi" class="col-actions">
                         <div class="actions-cell">

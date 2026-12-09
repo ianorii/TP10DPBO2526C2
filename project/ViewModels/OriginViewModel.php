@@ -70,7 +70,7 @@ class OriginViewModel
                     <td data-label="No" class="cell-num cell-muted">' . $no . '</td>
                     <td data-label="Daerah Asal" class="cell-primary">' . $regionName . '</td>
                     <td data-label="Varietas">' . $variety . '</td>
-                    <td data-label="Proses"><span class="badge badge-process">' . $processMethod . '</span></td>
+                    <td data-label="Proses">' . $processMethod . '</td>
                     <td data-label="Ketinggian" class="cell-num">' . $altitude . ' mdpl</td>
                     <td data-label="Aksi" class="col-actions">
                         <div class="actions-cell">

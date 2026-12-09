@@ -49,9 +49,6 @@ TP10DPBO2526C2/
 ├── dokumentasi/
 │   └── design.png
 ├── project/
-│   ├── assets/
-│   │   └── style.css
-│   │
 │   ├── config/
 │   │   └── Database.php
 │   │

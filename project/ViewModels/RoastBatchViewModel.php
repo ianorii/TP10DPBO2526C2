@@ -49,20 +49,6 @@ class RoastBatchViewModel
     }
 
     /**
-     * Mengembalikan class CSS badge sesuai tingkat sangrai.
-     */
-    private function getRoastBadgeClass(string $roastLevel): string
-    {
-        return match ($roastLevel) {
-            'Light' => 'badge-roast-light',
-            'Medium' => 'badge-roast-medium',
-            'Medium-Dark' => 'badge-roast-medium-dark',
-            'Dark' => 'badge-roast-dark',
-            default => 'badge-process',
-        };
-    }
-
-    /**
      * Merender halaman daftar roast_batches ke dalam template batch_list.html.
      */
     public function renderList(): string
@@ -87,8 +73,7 @@ class RoastBatchViewModel
                 $variety = $this->e($batch['variety']);
                 $processMethod = $this->e($batch['process_method']);
                 $roasterName = $this->e($batch['full_name']);
-                $roastLevel = (string)$batch['roast_level'];
-                $badgeClass = $this->getRoastBadgeClass($roastLevel);
+                $roastLevel = $this->e($batch['roast_level']);
                 $stockFormatted = $this->e(number_format((float)$batch['stock_kg'], 2, ',', '.'));
                 $roastDate = $this->e($batch['roast_date']);
 
@@ -101,7 +86,7 @@ class RoastBatchViewModel
                         </div>
                     </td>
                     <td data-label="Roaster">' . $roasterName . '</td>
-                    <td data-label="Tingkat Sangrai"><span class="badge ' . $badgeClass . '">' . $this->e($roastLevel) . '</span></td>
+                    <td data-label="Tingkat Sangrai">' . $roastLevel . '</td>
                     <td data-label="Stok" class="cell-num">' . $stockFormatted . ' kg</td>
                     <td data-label="Tanggal" class="cell-num">' . $roastDate . '</td>
                     <td data-label="Aksi" class="col-actions">
