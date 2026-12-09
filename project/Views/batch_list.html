@@ -1,0 +1,27 @@
+<section aria-labelledby="batches-heading">
+    <div class="page-header">
+        <h1 id="batches-heading" class="page-title">Batch Produksi Sangrai</h1>
+        <a href="index.php?entity=batches&amp;action=create" class="btn btn-primary">Tambah Batch</a>
+    </div>
+
+    <div class="table-card">
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Kode Batch</th>
+                        <th scope="col">Asal Kopi</th>
+                        <th scope="col">Roaster</th>
+                        <th scope="col">Tingkat Sangrai</th>
+                        <th scope="col">Stok</th>
+                        <th scope="col">Tanggal</th>
+                        <th scope="col" class="col-actions">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{TABLE_ROWS}}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

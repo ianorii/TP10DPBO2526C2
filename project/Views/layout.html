@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{PAGE_TITLE}} - BeanCraft Roastery</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Langsung ke konten utama</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.php?entity=batches&amp;action=list">BeanCraft</a>
+
+            <button
+                type="button"
+                class="nav-toggle"
+                id="nav-toggle-btn"
+                aria-expanded="false"
+                aria-controls="primary-nav"
+            >
+                Menu
+            </button>
+
+            <nav id="primary-nav" class="site-nav" aria-label="Navigasi utama">
+                <a href="index.php?entity=batches&amp;action=list" class="nav-link {{NAV_BATCHES_ACTIVE}}" {{NAV_BATCHES_CURRENT}}>Roast Batches</a>
+                <a href="index.php?entity=orders&amp;action=list" class="nav-link {{NAV_ORDERS_ACTIVE}}" {{NAV_ORDERS_CURRENT}}>Cafe Orders</a>
+                <a href="index.php?entity=origins&amp;action=list" class="nav-link {{NAV_ORIGINS_ACTIVE}}" {{NAV_ORIGINS_CURRENT}}>Origins</a>
+                <a href="index.php?entity=roasters&amp;action=list" class="nav-link {{NAV_ROASTERS_ACTIVE}}" {{NAV_ROASTERS_CURRENT}}>Roasters</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="container page-main" tabindex="-1">
+        {{ALERT_MESSAGE}}
+        {{CONTENT}}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>BeanCraft Roastery</p>
+        </div>
+    </footer>
+
+    <dialog id="delete-dialog" class="confirm-dialog" aria-labelledby="delete-dialog-title" aria-describedby="delete-dialog-desc">
+        <h2 id="delete-dialog-title">Hapus Data</h2>
+        <p id="delete-dialog-desc">Apakah Anda yakin ingin menghapus data ini?</p>
+        <div class="dialog-actions">
+            <button type="button" class="btn btn-secondary" id="delete-cancel-btn">Batal</button>
+            <form id="delete-confirm-form" method="post" action="">
+                <button type="submit" class="btn btn-danger" id="delete-confirm-btn">Hapus</button>
+            </form>
+        </div>
+    </dialog>
+
+    <script defer>
+        (function () {
+            var navToggle = document.getElementById('nav-toggle-btn');
+            var primaryNav = document.getElementById('primary-nav');
+
+            if (navToggle && primaryNav) {
+                navToggle.addEventListener('click', function () {
+                    var expanded = navToggle.getAttribute('aria-expanded') === 'true';
+                    navToggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+                    primaryNav.classList.toggle('is-open', !expanded);
+                });
+
+                document.addEventListener('keydown', function (event) {
+                    if (event.key === 'Escape' && primaryNav.classList.contains('is-open')) {
+                        navToggle.setAttribute('aria-expanded', 'false');
+                        primaryNav.classList.remove('is-open');
+                        navToggle.focus();
+                    }
+                });
+            }
+
+            var closeButtons = document.querySelectorAll('.js-alert-close');
+            closeButtons.forEach(function (button) {
+                button.addEventListener('click', function () {
+                    var alertBox = button.closest('.alert');
+                    if (alertBox) {
+                        alertBox.remove();
+                    }
+                });
+            });
+
+            var deleteDialog = document.getElementById('delete-dialog');
+            var deleteDesc = document.getElementById('delete-dialog-desc');
+            var deleteForm = document.getElementById('delete-confirm-form');
+            var deleteCancel = document.getElementById('delete-cancel-btn');
+            var lastTrigger = null;
+
+            if (deleteDialog && typeof deleteDialog.showModal === 'function') {
+                document.querySelectorAll('.js-delete-form').forEach(function (form) {
+                    form.addEventListener('submit', function (event) {
+                        event.preventDefault();
+                        var label = form.getAttribute('data-item-label') || 'data ini';
+                        lastTrigger = form.querySelector('button[type="submit"]');
+                        deleteDesc.textContent = 'Data "' + label + '" akan dihapus permanen. Lanjutkan?';
+                        deleteForm.setAttribute('action', form.getAttribute('action') || '');
+                        deleteDialog.showModal();
+                    });
+                });
+
+                if (deleteCancel) {
+                    deleteCancel.addEventListener('click', function () {
+                        deleteDialog.close();
+                    });
+                }
+
+                deleteDialog.addEventListener('close', function () {
+                    if (lastTrigger) {
+                        lastTrigger.focus();
+                        lastTrigger = null;
+                    }
+                });
+            }
+
+            document.querySelectorAll('.entity-form').forEach(function (form) {
+                form.addEventListener('submit', function () {
+                    var submitBtn = form.querySelector('button[type="submit"]');
+                    if (submitBtn) {
+                        submitBtn.disabled = true;
+                        submitBtn.textContent = 'Menyimpan...';
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

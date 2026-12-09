@@ -1,0 +1,58 @@
+<section class="form-shell" aria-labelledby="roaster-form-heading">
+    <a href="index.php?entity=roasters&amp;action=list" class="back-link">&larr; Kembali</a>
+
+    <div class="form-card">
+        <h1 id="roaster-form-heading" class="form-title">{{FORM_TITLE}}</h1>
+
+        <form method="post" action="{{FORM_ACTION}}" class="entity-form">
+            <div class="form-group">
+                <label for="full_name" class="form-label">Nama Lengkap <span class="required-mark" aria-hidden="true">*</span></label>
+                <input
+                    type="text"
+                    id="full_name"
+                    name="full_name"
+                    class="form-control"
+                    value="{{FULL_NAME}}"
+                    maxlength="100"
+                    placeholder="Nama lengkap roaster"
+                    required
+                >
+            </div>
+
+            <div class="form-row-two">
+                <div class="form-group">
+                    <label for="certification_level" class="form-label">Tingkat Sertifikasi <span class="required-mark" aria-hidden="true">*</span></label>
+                    <input
+                        type="text"
+                        id="certification_level"
+                        name="certification_level"
+                        class="form-control"
+                        value="{{CERTIFICATION_LEVEL}}"
+                        maxlength="50"
+                        placeholder="Q-Grader Arabica"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="phone" class="form-label">Nomor Kontak <span class="required-mark" aria-hidden="true">*</span></label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        class="form-control"
+                        value="{{PHONE}}"
+                        maxlength="20"
+                        placeholder="08xxxxxxxxxx"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">{{SUBMIT_LABEL}}</button>
+                <a href="index.php?entity=roasters&amp;action=list" class="btn btn-secondary">Batal</a>
+            </div>
+        </form>
+    </div>
+</section>

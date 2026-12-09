@@ -1,0 +1,81 @@
+<section class="form-shell" aria-labelledby="batch-form-heading">
+    <a href="index.php?entity=batches&amp;action=list" class="back-link">&larr; Kembali</a>
+
+    <div class="form-card">
+        <h1 id="batch-form-heading" class="form-title">{{FORM_TITLE}}</h1>
+
+        <form method="post" action="{{FORM_ACTION}}" class="entity-form">
+            <div class="form-row-two">
+                <div class="form-group">
+                    <label for="batch_code" class="form-label">Kode Batch <span class="required-mark" aria-hidden="true">*</span></label>
+                    <input
+                        type="text"
+                        id="batch_code"
+                        name="batch_code"
+                        class="form-control"
+                        value="{{BATCH_CODE}}"
+                        maxlength="30"
+                        placeholder="BCH-2026-006"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="roast_date" class="form-label">Tanggal Sangrai <span class="required-mark" aria-hidden="true">*</span></label>
+                    <input
+                        type="date"
+                        id="roast_date"
+                        name="roast_date"
+                        class="form-control"
+                        value="{{ROAST_DATE}}"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="origin_id" class="form-label">Asal Biji Kopi <span class="required-mark" aria-hidden="true">*</span></label>
+                <select id="origin_id" name="origin_id" class="form-control" required>
+                    {{ORIGIN_OPTIONS}}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="roaster_id" class="form-label">Roaster <span class="required-mark" aria-hidden="true">*</span></label>
+                <select id="roaster_id" name="roaster_id" class="form-control" required>
+                    {{ROASTER_OPTIONS}}
+                </select>
+            </div>
+
+            <div class="form-row-two">
+                <div class="form-group">
+                    <label for="roast_level" class="form-label">Tingkat Sangrai <span class="required-mark" aria-hidden="true">*</span></label>
+                    <select id="roast_level" name="roast_level" class="form-control" required>
+                        {{ROAST_LEVEL_OPTIONS}}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="stock_kg" class="form-label">Stok (kg) <span class="required-mark" aria-hidden="true">*</span></label>
+                    <input
+                        type="number"
+                        id="stock_kg"
+                        name="stock_kg"
+                        class="form-control"
+                        value="{{STOCK_KG}}"
+                        min="0"
+                        max="9999.99"
+                        step="0.01"
+                        placeholder="15.50"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">{{SUBMIT_LABEL}}</button>
+                <a href="index.php?entity=batches&amp;action=list" class="btn btn-secondary">Batal</a>
+            </div>
+        </form>
+    </div>
+</section>

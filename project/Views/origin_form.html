@@ -1,0 +1,67 @@
+<section class="form-shell" aria-labelledby="origin-form-heading">
+    <a href="index.php?entity=origins&amp;action=list" class="back-link">&larr; Kembali</a>
+
+    <div class="form-card">
+        <h1 id="origin-form-heading" class="form-title">{{FORM_TITLE}}</h1>
+
+        <form method="post" action="{{FORM_ACTION}}" class="entity-form">
+            <div class="form-group">
+                <label for="region_name" class="form-label">Daerah Asal <span class="required-mark" aria-hidden="true">*</span></label>
+                <input
+                    type="text"
+                    id="region_name"
+                    name="region_name"
+                    class="form-control"
+                    value="{{REGION_NAME}}"
+                    maxlength="100"
+                    placeholder="Ciwidey, Jawa Barat"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="variety" class="form-label">Varietas <span class="required-mark" aria-hidden="true">*</span></label>
+                <input
+                    type="text"
+                    id="variety"
+                    name="variety"
+                    class="form-control"
+                    value="{{VARIETY}}"
+                    maxlength="80"
+                    placeholder="Arabika Typica"
+                    required
+                >
+            </div>
+
+            <div class="form-row-two">
+                <div class="form-group">
+                    <label for="process_method" class="form-label">Metode Proses <span class="required-mark" aria-hidden="true">*</span></label>
+                    <select id="process_method" name="process_method" class="form-control" required>
+                        {{PROCESS_METHOD_OPTIONS}}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="altitude_masl" class="form-label">Ketinggian (mdpl) <span class="required-mark" aria-hidden="true">*</span></label>
+                    <input
+                        type="number"
+                        id="altitude_masl"
+                        name="altitude_masl"
+                        class="form-control"
+                        value="{{ALTITUDE_MASL}}"
+                        min="100"
+                        max="3500"
+                        step="1"
+                        placeholder="1550"
+                        required
+                    >
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">{{SUBMIT_LABEL}}</button>
+                <a href="index.php?entity=origins&amp;action=list" class="btn btn-secondary">Batal</a>
+            </div>
+        </form>
+    </div>
+</section>
