@@ -1,3 +1,5 @@
+
+
 # Janji
 
 Saya Muhammad Rian Anugrah dengan NIM 2507241 mengerjakan Tugas Praktikum 10 pada Mata Kuliah Desain dan Pemrograman Berorientasi Objek (DPBO) untuk keberkahan-Nya maka saya tidak melakukan kecurangan seperti yang telah dispesifikasikan. Aamiin
@@ -90,3 +92,6 @@ TP10DPBO2526C2/
 * **CRUD Roast Batches (Batch Produksi Sangrai):** Mencatat dan mengelola batch sangrai dengan relasi pilihan asal biji kopi (*Origin*) dan *Roaster*, kode batch unik, tingkat sangrai, stok hasil sangrai (kg), serta tanggal sangrai.
 * **CRUD Cafe Orders (Pesanan Kafe Mitra):** Mencatat pesanan dari kafe mitra berdasarkan batch sangrai yang tersedia, mengelola jumlah pesanan (kg), tanggal pemesanan, dan pembaruan status pengiriman (`Pending`, `Shipped`, `Delivered`).
 * **Validasi & Proteksi Integritas Data:** Dilengkapi validasi input di sisi ViewModel, *prepared statements* PDO, sanitasi output terhadap XSS, dialog konfirmasi penghapusan, serta penanganan *Foreign Key constraint* dengan pesan *flash alert* yang informatif.
+
+## RECORD
+https://github.com/user-attachments/assets/7e094a09-3094-49e4-9ba2-e1e86b9b71b9
